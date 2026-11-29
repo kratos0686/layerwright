@@ -135,6 +135,7 @@ nav a.l:hover{color:var(--ink)}
 .mcard .cmp{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;opacity:.8}
 .mcard .cmp s{opacity:.85}
 @media(max-width:600px){.mcard .pr small{display:block;margin:6px 0 0}}
+.cd{font:700 15px Manrope,sans-serif;color:#ffd27a}
 .mbadge{align-self:flex-start;background:#a7a0ff;color:#140f2a;font:800 12px Manrope,sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
 .soon .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
@@ -221,7 +222,7 @@ th{width:36%;color:var(--mute);font-weight:600}
   <a class="l hide" href="#dad">For Dad</a>
   <a class="l hide" href="#workshop">Pro Tools</a>
   <a class="l hide" href="#holiday">Holiday</a>
-  <a class="l" href="#members">All-Access</a>
+  <a class="l" href="#members">Holiday Deal</a>
   <a class="l hide" href="#soon">Coming Soon</a>
   <a class="l" href="#faq">FAQ</a>
 </div></nav>
@@ -234,7 +235,7 @@ th{width:36%;color:var(--mute);font-weight:600}
       <p class="lead" style="margin-top:16px">Original designs that solve real problems, engineered to print first try on any machine. No supports, no guesswork, and instant files the moment you buy.</p>
       <div class="ctas">
         <a class="btn" href="#shop">Shop the designs</a>
-        <a class="btn alt" href="#members">All-Access: every design, $79</a>
+        <a class="btn alt" href="#members" id="heroMem">Holiday deal: every design, $79.99</a>
       </div>
       <div class="stats">
         <div><b id="countDesigns">52</b>original designs</div>
@@ -329,20 +330,21 @@ th{width:36%;color:var(--mute);font-weight:600}
 
 <section class="band members" id="members">
   <div class="wrap">
-    <div><span class="kick">All-Access Membership</span>
-      <h2>Every design, now and forever</h2>
-      <p class="lead">Pay once and download all 52 Layerwright designs today. Every new design we release is added to your members area, and we email you when it lands. Members also vote on what gets designed next.</p>
+    <div><span class="kick">Holiday All-Access · ends Dec 25</span>
+      <h2>Every design, one holiday price</h2>
+      <p class="lead">Pay once and download all 52 Layerwright designs today, and keep them forever. New designs added to the members area are included too. This price is only available until Christmas is over. After that, everything goes back to regular prices.</p>
       <ul style="opacity:.9;margin:14px 0 0;padding-left:18px;line-height:1.7">
         <li>All 6 collections: Gothic, Kids, Mom, Dad, Pro Tools and Holiday</li>
-        <li>60 designs in the works are included as they release (<a href="#soon" style="color:#c9c4ff">see what's coming</a>)</li>
+        <li>New designs from the 60 in the works are included as they release (<a href="#soon" style="color:#c9c4ff">see what's coming</a>)</li>
         <li>Same support-free files, parametric source and print settings</li>
       </ul></div>
     <div class="mcard">
-      <span class="mbadge">Founding member price</span>
-      <div class="pr">$79<small>one payment, lifetime access</small></div>
+      <span class="mbadge">Holiday offer · ends Dec 25</span>
+      <div class="pr">$79.99<small>one payment, keep everything</small></div>
+      <div class="cd" id="memCd" aria-live="off"></div>
       <div class="cmp"><span>Every design bought singly: <s>$249.98</s></span><span>All 6 bundles: <s>$108.94</s></span></div>
-      <ul><li>52 designs today, plus every future release</li><li>Instant download from your members area</li><li>No subscription and nothing to cancel</li></ul>
-      <a class="btn mem" id="memBtn" href="https://payhip.com/b/d0Fcr" target="_blank" rel="noopener" style="margin-top:6px">Join All-Access for $79</a>
+      <ul><li>All 52 designs today, plus new releases</li><li>Instant download from your members area</li><li>No subscription and nothing to cancel</li></ul>
+      <a class="btn mem" id="memBtn" href="https://payhip.com/b/d0Fcr" target="_blank" rel="noopener" style="margin-top:6px">Join All-Access for $79.99</a>
       <span class="note" style="color:rgba(255,255,255,.65)">Secure checkout through Payhip. Personal-use license.</span>
     </div>
   </div>
@@ -352,10 +354,10 @@ th{width:36%;color:var(--mute);font-weight:600}
   <div class="wrap">
     <span class="tag ft" style="margin-bottom:10px">More coming soon</span>
     <h2>60 new designs in the works</h2>
-    <p class="lead">Here's what's on the drawing board for every collection. Vote for the ones you want first. All-Access members get every one of them free as they release.</p>
+    <p class="lead">Here's what's on the drawing board for every collection. Vote for the ones you want first.</p>
     <div class="tabs chips" id="soonTabs" role="group" aria-label="Upcoming designs by collection"></div>
     <div class="sgrid" id="soonGrid" aria-live="polite"></div>
-    <div class="soonbar"><div><b>Want them all as they drop?</b><div class="note">Founding members pay $79 once and get every future design.</div></div><a class="btn mem" href="#members">See All-Access</a></div>
+    <div class="soonbar" id="soonBar"><div><b>Want them all as they drop?</b><div class="note">Holiday All-Access is $79.99 once and includes new releases. The offer ends Dec 25.</div></div><a class="btn mem" href="#members">See Holiday All-Access</a></div>
   </div>
 </section>
 
@@ -397,8 +399,8 @@ th{width:36%;color:var(--mute);font-weight:600}
     <details><summary>Are the cookie cutters food safe?</summary><p>Print them in a food-safe filament, wash before use, and use them for cutting only. Don't store dough in them.</p></details>
     <details><summary>Can I sell prints?</summary><p>A one-time purchase covers personal prints. To sell prints of a design, ask us about a commercial license. Sharing or reselling the files themselves isn't allowed.</p></details>
     <details><summary>Something doesn't fit. What now?</summary><p>Reply to your receipt email with your printer, material and what you're seeing. Most fit issues are fixed with a tolerance change in the included source.</p></details>
-    <details><summary>What is All-Access?</summary><p>One $79 payment unlocks every Layerwright design in a private members area, including every new design we release. There's no subscription and nothing to cancel. It's for personal use, the same as a single purchase.</p></details>
-    <details><summary>When do new designs come out?</summary><p>New designs release regularly. The "Coming soon" section shows what's in the works, and you can vote for your favorites by email. All-Access members get each new design free, with an email when it's added.</p></details>
+    <details id="faqMem"><summary>What is Holiday All-Access?</summary><p>A holiday-only offer: one $79.99 payment unlocks every Layerwright design in a private members area, and you keep the downloads forever. New designs added to the members area are included too. The offer ends after Christmas (Dec 25), and then everything goes back to regular prices. It's for personal use, the same as a single purchase.</p></details>
+    <details><summary>When do new designs come out?</summary><p>New designs release regularly. The "Coming soon" section shows what's in the works, and you can vote for your favorites by email.</p></details>
     <details><summary>Refunds?</summary><p>Files are delivered instantly, so sales are final. If a design doesn't work as described, contact us and we'll make it right.</p></details>
   </div>
 </section>
@@ -434,6 +436,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const cents = s => Math.round(parseFloat(String(s).replace(/[^0-9.]/g, "")) * 100);
 const money = c => "$" + (c / 100).toFixed(2);
 for (const p of PRODUCTS) p.pass_ = money(cents(p.price) + 100) + "/mo";
+if (STORE.membershipEnds && Date.now() > Date.parse(STORE.membershipEnds)) STORE.membership = "";
 const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 const designs = PRODUCTS.filter(p => !p.bundle);
 $("countDesigns").textContent = designs.length;
@@ -477,6 +480,18 @@ for (const box of document.querySelectorAll("[data-thumbs]")) {
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b && !b.closest(".help")) { e.preventDefault(); openP(b.dataset.open); } });
 
+/* holiday All-Access: countdown, and hide everything once the offer ends */
+if (!STORE.membership) {
+  for (const id of ["members", "soonBar", "heroMem", "faqMem"]) { const el = $(id); if (el) el.remove(); }
+  for (const a of document.querySelectorAll('nav a[href="#members"]')) a.remove();
+} else if (STORE.membershipEnds) {
+  const end = Date.parse(STORE.membershipEnds), cd = $("memCd");
+  const tick = () => { const ms = end - Date.now(); if (ms <= 0) { cd.textContent = "Offer ended"; return; }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+    cd.textContent = `Ends in ${d} day${d === 1 ? "" : "s"}, ${h} hr ${m} min`; };
+  tick(); setInterval(tick, 30000);
+}
+
 /* coming soon */
 const SOON = {"gothic": ["Gothic", [["Gargoyle Shelf Guardians", "A pair of crouching gargoyles that perch on a shelf edge and act as bookends."], ["Cathedral Nave Bookends", "Pointed-arch bookends that look like a cathedral aisle when books sit between them."], ["Haunted Manor Advent House", "A gothic manor with 24 numbered doors, one to open each day of December."], ["Bat-Wing Floating Shelf", "A wall shelf held up by spread bat wings, sized for candles and trinkets."], ["Coffin Jewelry Box", "A coffin box with a print-in-place hinge and a velvet-ready tray."], ["Spire LED Candle Holders", "Cathedral spires that hold LED taper candles. Comes in a set of three heights."], ["Raven Key Rack", "Four ravens on a branch. Each one holds a set of keys."], ["Rose Window Night Light", "A tealight-powered rose window that throws stained-glass patterns on the wall."], ["Crypt Ring Dish", "A tiny sarcophagus dish for rings and earrings."], ["Graveyard Fence Garland", "A clip-together wrought-iron fence for mantels and Christmas villages."]]], "kids": ["For Kids", [["Stackable Marble Run", "Snap-together tracks, funnels and drops. Every piece prints without supports."], ["Dino Fossil Dig", "A T. rex skeleton puzzle to bury in sand and dig up."], ["Flexi Dragon", "A print-in-place dragon that wiggles straight off the build plate."], ["Rocket Pencil Cup", "A desk rocket with fins that also stores pencils and markers."], ["Tabletop Catapult", "A rubber-band catapult that launches pom-poms across the room."], ["Launcher Spinning Tops", "Pull-string tops with a launcher. Three tops are included for battles."], ["Name Puzzle Letters", "Chunky A to Z puzzle pieces so you can spell any child's name."], ["Bathtub Boat Fleet", "Boats that float upright and stack together for storage."], ["Shape Sorter Cube", "A classic shape sorter with six chunky blocks."], ["Glow Constellation Map", "Ceiling star constellations to print in glow-in-the-dark filament."]]], "mom": ["For Mom", [["Fridge Bin Dividers", "Snap-in dividers that make any fridge bin into neat lanes."], ["Fold-Flat Bottle Rack", "A drying rack for bottles and pump parts that folds flat into a drawer."], ["Stroller Cup Clip", "A coffee holder that clamps onto any stroller handle."], ["Spice Riser Steps", "Three-tier cabinet steps so every spice label is visible."], ["Lunchbox Divider Set", "Bento-style inserts for common lunchboxes."], ["Scrunchie Tower", "A spinning post that holds hair ties and scrunchies."], ["Diaper Caddy Inserts", "Dividers for wipes, creams and diapers in any basket."], ["Pacifier Pod", "A clip-on case that keeps a clean pacifier on the diaper bag."], ["Earring Display Wall", "A wall grid for studs and hooks, styled like a tiny picture frame."], ["Grocery Bag Carrier", "A padded handle that carries six grocery bags in one hand."]]], "dad": ["For Dad", [["Labeled Drill Bit Index", "A sorted, labeled case for 1/16 to 1/2 inch bits."], ["Tool Battery Wall Mount", "Wall docks that hold 18V and 20V power tool batteries."], ["Pegboard Hook Kit", "Hooks that lock into pegboard so they don't fall out."], ["Screw Sorting Tray", "A tray with scoop-shaped bins so screws pour out easily."], ["Garden Hose Guide", "A stake that keeps the hose out of your flower beds."], ["Grill Tool Hooks", "Clip-on hooks that hang tongs and spatulas off the grill shelf."], ["Router Bit Rack", "A tilted rack for 1/4 and 1/2 inch shank router bits."], ["Wire Spool Rack", "A wall rack that feeds wire and string off the spool."], ["Clamp Rail", "A wall rail for bar clamps and F-clamps."], ["Speed Square Holster", "A belt holster for a 7 inch speed square."]]], "workshop": ["Pro Tools", [["Sample Bag Rack", "Numbered slots that keep mold and asbestos sample bags in order."], ["Moisture Meter Holster", "A belt holster for pin and pinless moisture meters."], ["Air Mover Stack Feet", "Feet that lock air movers together when they're stacked in the van."], ["Hygrometer Wall Mount", "A mount that holds a thermo-hygrometer at a set height for readings."], ["Containment Header Clip", "A clip that seals poly sheeting tight against drop ceilings."], ["Thermal Camera Lens Cap", "A snap-on cap that protects the lens of a thermal camera."], ["Air Mover Cord Wrap", "A clip-on wrap that keeps cords tidy on the job and in transit."], ["Floor Protection Corners", "Guards that stop equipment from scuffing floors and doorframes."], ["Job Box Label Clips", "Clips that label bins by job number, room or SR number."], ["Hose Splitter Manifold", "Splits one condensate line into two drains."]]], "holiday": ["Holiday", [["Nativity Silhouette Set", "A layered nativity scene that glows with a single tealight behind it."], ["LED Snow Globe Base", "A base that fits a standard globe and lights the scene from below."], ["Advent Number Tags 1 to 24", "Clip-on tags that turn any garland into an advent calendar."], ["LED Menorah", "A modern menorah that holds nine LED candles."], ["Reindeer Gift Tags", "Reindeer tags with a writable plate, in a set of 12."], ["Ornament Storage Trays", "Stackable trays that protect glass ornaments in storage."], ["Candy Cane Tree Holders", "Clips that hold candy canes upright on branches."], ["Stocking Name Plates", "Custom name plates that slide onto stocking holders."], ["Cookie Stamp Set", "Embossing stamps for snowflake, tree and star cookies."], ["New Year 2027 Party Set", "Party glasses and a crown for the countdown."]]]};
 const sTabs = $("soonTabs"), sGrid = $("soonGrid"), sKeys = Object.keys(SOON);
@@ -508,7 +523,7 @@ function openP(id) {
     <p class="lead" style="font-size:17px">${esc(p.blurb)}</p>
     <div class="buybox${p.passLink || (STORE.membership && !p.bundle) || (STORE.membership && p.bundle) ? " two" : ""}">
       ${p.via && byId[p.via] ? `<div class="opt main"><span class="note">Included in ${esc(byId[p.via].name)}</span><b>${esc(byId[p.via].price)}</b><span class="note">${esc(byId[p.via].members.length)} designs · instant download</span>${buyBtn(p.buy, "Get the bundle", "")}</div>` : `<div class="opt main"><span class="note">Buy once · instant download</span><b>${esc(p.price)}</b><span class="note">Personal prints, yours to keep</span>${buyBtn(p.buy, "Buy now", "")}</div>`}
-      ${STORE.membership ? `<div class="opt mem"><span class="note">All-Access · ${p.bundle ? "every collection" : "this + " + (designs.length - 1) + " more"}</span><b>${esc(STORE.membershipPrice)}</b><span class="note">All ${designs.length} designs plus every new release. One payment.</span>${buyBtn(STORE.membership, "Join All-Access", "mem")}</div>` : ""}
+      ${STORE.membership ? `<div class="opt mem"><span class="note">Holiday All-Access · ${p.bundle ? "every collection" : "this + " + (designs.length - 1) + " more"}</span><b>${esc(STORE.membershipPrice)}</b><span class="note">All ${designs.length} designs, one payment. Ends Dec 25.</span>${buyBtn(STORE.membership, "Get Holiday All-Access", "mem")}</div>` : ""}
       ${p.passLink ? `<div class="opt"><span class="note">Item Pass, this design only</span><b>${esc(p.pass_)}</b><span class="note">Unlimited downloads, updates and sell-your-prints rights</span>${buyBtn(p.passLink, "Get Item Pass", "alt")}</div>` : ""}
     </div>
     ${memb || `<ul class="ck">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`}
@@ -561,7 +576,7 @@ function answer(q) {
   const hits = k => k.includes(" ") ? s.includes(k) : words.has(k) || words.has(k + "s");
   let best = null, score = 0;
   for (const [keys, a] of KB) { const n = keys.filter(hits).length; if (n > score) { score = n; best = a; } }
-  if (best === "MEMBER") return STORE.membership ? `All-Access is ${esc(STORE.membershipPrice)} once for every design (${designs.length} today) plus every new release. <a href="#members">See All-Access</a>` : contact();
+  if (best === "MEMBER") return STORE.membership ? `Holiday All-Access is ${esc(STORE.membershipPrice)} once for all ${designs.length} designs, and you keep them forever. It\'s only available until Christmas. <a href="#members">See the offer</a>` : "That holiday offer has ended, but every collection has a bundle that saves over half. " ;
   if (best === "CONTACT") return "We're an online shop, so there's no phone line. " + contact();
   if (best) return esc(best);
   const hit = designs.find(p => p.name.toLowerCase().split(/[^a-z']+/).filter(w => w.length > 3).some(w => s.includes(w)));
@@ -569,7 +584,7 @@ function answer(q) {
   return "I don't have an answer for that one. " + contact();
 }
 function ask(q) { if (!q.trim()) return; say(esc(q), "me"); setTimeout(() => say(answer(q), "bot"), 250); }
-const QS = ["Where's my download?", "Will it work on my printer?", "Any bundle deals?", "What is All-Access?"];
+const QS = ["Where's my download?", "Will it work on my printer?", "Any bundle deals?", "What is Holiday All-Access?"];
 $("helpQs").innerHTML = QS.map(q => `<button type="button">${esc(q)}</button>`).join("");
 $("helpQs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
 $("helpForm").addEventListener("submit", e => { e.preventDefault(); ask($("helpIn").value); $("helpIn").value = ""; });
