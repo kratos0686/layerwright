@@ -432,7 +432,7 @@ function openP(id) {
     ${(p.hardware || []).length ? `<div class="hw"><h3>Hardware you'll need</h3><p class="note">Not included. Most stores offer same-day pickup.</p>
       ${p.hardware.map(h => `<div class="hwr"><div><b>${esc(h.item)}</b><span class="note"> · ${esc(h.qty)}</span></div>
         <div class="hwl">${h.links.map(([n, u]) => `<a class="pill" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div></div>`).join("")}</div>` : ""}
-    ${inB.length ? `<div class="inbun">Also in ${inB.map(b => `<button data-open="${esc(b.id)}">${esc(b.name)}</button> for ${esc(b.price)}`).join(" and ")}.</div>` : ""}`;
+    ${inB.length ? `<div class="inbun">Save more: ${inB.map(b => { const sum = b.members.reduce((s, m) => s + parseFloat(byId[m].price.replace(/[^0-9.]/g, "")), 0), pct = Math.round(100 - 100 * parseFloat(b.price.replace(/[^0-9.]/g, "")) / sum); return `get <button data-open="${esc(b.id)}">${esc(b.name)}</button> for ${esc(b.price)}${pct > 0 ? ` (${pct}% off buying them one at a time)` : ""}`; }).join(" or ")}.</div>` : ""}`;
   drawer.classList.add("on"); scrim.classList.add("on"); drawer.setAttribute("aria-hidden", "false"); document.body.classList.add("lock");
   drawer.scrollTop = 0; $("close").focus();
   try { history.replaceState(null, "", "#" + p.id); } catch (e) {}
