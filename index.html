@@ -424,7 +424,7 @@ function openP(id) {
     <h2 id="dTitle" style="margin-top:10px;font-size:clamp(24px,3vw,30px)">${esc(p.name)}</h2>
     <p class="lead" style="font-size:17px">${esc(p.blurb)}</p>
     <div class="buybox${p.passLink ? " two" : ""}">
-      <div class="opt main"><span class="note">Buy once · instant download</span><b>${esc(p.price)}</b><span class="note">Personal prints, yours to keep</span>${buyBtn(p.buy, "Buy now", "")}</div>
+      ${p.via && byId[p.via] ? `<div class="opt main"><span class="note">Included in ${esc(byId[p.via].name)}</span><b>${esc(byId[p.via].price)}</b><span class="note">${esc(byId[p.via].members.length)} designs · instant download</span>${buyBtn(p.buy, "Get the bundle", "")}</div>` : `<div class="opt main"><span class="note">Buy once · instant download</span><b>${esc(p.price)}</b><span class="note">Personal prints, yours to keep</span>${buyBtn(p.buy, "Buy now", "")}</div>`}
       ${p.passLink ? `<div class="opt"><span class="note">Item Pass, this design only</span><b>${esc(p.pass_)}</b><span class="note">Unlimited downloads, updates and sell-your-prints rights</span>${buyBtn(p.passLink, "Get Item Pass", "alt")}</div>` : ""}
     </div>
     ${memb || `<ul class="ck">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`}
