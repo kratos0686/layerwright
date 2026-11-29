@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kratos0686.github.io/layerwright/sitemap.xml
