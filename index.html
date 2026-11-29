@@ -124,6 +124,30 @@ nav a.l:hover{color:var(--ink)}
 .steps .s b{font-family:Unbounded;font-size:14px;color:var(--or)}
 .steps p{opacity:.92}
 
+.fam.work{background:radial-gradient(800px 420px at 85% 10%,rgba(255,106,26,.28),transparent 70%),linear-gradient(120deg,#0d1117,#1b2430 55%,#263445)}
+.members{background:linear-gradient(135deg,#130f24,#1d1640 55%,#2a1d5c);color:#fff}
+.members .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:center}
+.members .lead{color:rgba(255,255,255,.82)}
+.mcard{background:rgba(255,255,255,.06);border:1.5px solid rgba(167,160,255,.55);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.mcard .pr{font-family:Unbounded;font-size:44px;line-height:1}
+.mcard .pr small{font:600 15px Manrope,sans-serif;opacity:.75;margin-left:8px}
+.mcard ul{margin:0;padding-left:18px;opacity:.9}
+.mcard .cmp{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;opacity:.8}
+.mcard .cmp s{opacity:.85}
+@media(max-width:600px){.mcard .pr small{display:block;margin:6px 0 0}}
+.mbadge{align-self:flex-start;background:#a7a0ff;color:#140f2a;font:800 12px Manrope,sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+.soon .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.sc{background:var(--card);border:1px dashed color-mix(in srgb,var(--co) 45%,var(--line));border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.sc h3{font-size:16px;margin:0}
+.sc p{margin:0;font-size:14px;color:var(--mute)}
+.sc .vote{margin-top:auto;padding-top:8px;font:700 13px Manrope,sans-serif;color:var(--co);text-decoration:none}
+.sc .vote:hover{text-decoration:underline}
+.soonbar{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:18px 20px;border-radius:18px;background:color-mix(in srgb,var(--co) 8%,var(--card));border:1px solid var(--line)}
+.opt.mem{border-color:#7c6cf5;background:color-mix(in srgb,#7c6cf5 7%,var(--card))}
+.opt .btn.mem,.btn.mem{background:#6c5ce7;color:#fff}
+.opt .btn.mem:hover,.btn.mem:hover{background:#5143c9}
+section[id],header[id]{scroll-margin-top:76px}
 .lic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px}
 .lc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}
 .lc.main{border:2px solid var(--co)}
@@ -180,7 +204,7 @@ th{width:36%;color:var(--mute);font-weight:600}
 .help form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .help input{flex:1;min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:16px Manrope,sans-serif}
 
-@media(max-width:900px){.hero .wrap,.fam .wrap{grid-template-columns:minmax(0,1fr)}.steps .g,.lic{grid-template-columns:minmax(0,1fr)}.machine{max-height:440px}}
+@media(max-width:900px){.hero .wrap,.fam .wrap,.members .wrap{grid-template-columns:minmax(0,1fr)}.steps .g,.lic{grid-template-columns:minmax(0,1fr)}.machine{max-height:440px}}
 @media(max-width:600px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav .wrap::-webkit-scrollbar{display:none}.brand{margin-right:6px;flex:none}nav a.l{white-space:nowrap;flex:none}.lead{font-size:17px}.buybox.two{grid-template-columns:minmax(0,1fr)}.help-btn{right:10px;bottom:10px;min-height:40px;padding:0 14px;font-size:14px}.stats{gap:10px 22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -195,7 +219,10 @@ th{width:36%;color:var(--mute);font-weight:600}
   <a class="l hide" href="#kids">For Kids</a>
   <a class="l hide" href="#mom">For Mom</a>
   <a class="l hide" href="#dad">For Dad</a>
+  <a class="l hide" href="#workshop">Pro Tools</a>
   <a class="l hide" href="#holiday">Holiday</a>
+  <a class="l" href="#members">All-Access</a>
+  <a class="l hide" href="#soon">Coming Soon</a>
   <a class="l" href="#faq">FAQ</a>
 </div></nav>
 
@@ -207,7 +234,7 @@ th{width:36%;color:var(--mute);font-weight:600}
       <p class="lead" style="margin-top:16px">Original designs that solve real problems, engineered to print first try on any machine. No supports, no guesswork, and instant files the moment you buy.</p>
       <div class="ctas">
         <a class="btn" href="#shop">Shop the designs</a>
-        <a class="btn alt" href="#gothic">Gothic Collection</a>
+        <a class="btn alt" href="#members">All-Access: every design, $79</a>
       </div>
       <div class="stats">
         <div><b id="countDesigns">52</b>original designs</div>
@@ -217,7 +244,6 @@ th{width:36%;color:var(--mute);font-weight:600}
     </div>
     <div class="machine" style="background-image:url(media/printer_poster.jpg)">
       <img id="heroImg" src="media/printer_poster.jpg" alt="The Gothic chapel tea-light lantern, glowing" style="width:100%;height:100%;object-fit:cover;display:block">
-      
     </div>
   </div>
 </header>
@@ -247,7 +273,7 @@ th{width:36%;color:var(--mute);font-weight:600}
     <div><span class="kick">For Mom</span>
       <h2>Hands-free help around the house</h2>
       <p>Small fixes for the jobs you do one-handed, with a baby on your hip or dough on your hands. Most print in under 45 minutes.</p>
-      <div class="ctas"><button class="btn light" data-show="mom">Shop For Mom</button></div></div>
+      <div class="ctas"><button class="btn light" data-show="mom">Shop For Mom</button><button class="btn alt" style="color:#fff;border-color:rgba(255,255,255,.45)" data-open="mom_pack">All 6 for $14.99</button></div></div>
     <div class="thumbs" data-thumbs="mom" data-ids="elbow_pump,bag_stand,recipe_clip"></div>
   </div>
 </section>
@@ -257,8 +283,18 @@ th{width:36%;color:var(--mute);font-weight:600}
     <div><span class="kick">For Dad</span>
       <h2>A third hand for every project</h2>
       <p>Clamps and clips for the jobs you do alone: measuring, lighting, dust and paint. Most print in under 45 minutes.</p>
-      <div class="ctas"><button class="btn light" data-show="dad">Shop For Dad</button></div></div>
+      <div class="ctas"><button class="btn light" data-show="dad">Shop For Dad</button><button class="btn alt" style="color:#fff;border-color:rgba(255,255,255,.45)" data-open="dad_pack">All 6 for $12.99</button></div></div>
     <div class="thumbs" data-thumbs="dad" data-ids="tape_buddy,worklight_clamp,vac_clamp"></div>
+  </div>
+</section>
+
+<section class="band fam work" id="workshop">
+  <div class="wrap">
+    <div><span class="kick">Pro Tools · Restoration Tech Kit</span>
+      <h2>Built on real water-damage jobs</h2>
+      <p>ConduitWall dust barriers, moisture-map pins, a Mac mini under-desk mount and nine more jobsite helpers. They were designed by an IICRC-certified mitigation tech and use hardware-store parts.</p>
+      <div class="ctas"><button class="btn light" data-show="workshop">Shop Pro Tools</button><button class="btn alt" style="color:#fff;border-color:rgba(255,255,255,.45)" data-open="workshop_pack">All 12 for $24.99</button></div></div>
+    <div class="thumbs" data-thumbs="workshop" data-ids="conduitwall,macmini,moisturemap_pins"></div>
   </div>
 </section>
 
@@ -274,7 +310,7 @@ th{width:36%;color:var(--mute);font-weight:600}
         <button class="chip" data-f="kids" aria-pressed="false">For Kids</button>
         <button class="chip" data-f="mom" aria-pressed="false">For Mom</button>
         <button class="chip" data-f="dad" aria-pressed="false">For Dad</button>
-        <button class="chip" data-f="workshop" aria-pressed="false">Workshop</button>
+        <button class="chip" data-f="workshop" aria-pressed="false">Pro Tools</button>
         <button class="chip" data-f="holiday" aria-pressed="false">Holiday</button>
         <button class="chip" data-f="bundle" aria-pressed="false">Bundles</button>
       </div>
@@ -287,7 +323,39 @@ th{width:36%;color:var(--mute);font-weight:600}
 <section class="band holiday" id="holiday">
   <div class="wrap">
     <div><h2 style="margin-bottom:6px">The holiday drop</h2><p>10 designs for ornaments, lights, gifts and the mantel. Print them tonight and hang them tomorrow.</p></div>
-    <button class="btn or" data-show="holiday">Shop holiday</button>
+    <div class="ctas" style="margin:0"><button class="btn or" data-show="holiday">Shop holiday</button><button class="btn light" data-open="holiday_pack">All 10 for $17.99</button></div>
+  </div>
+</section>
+
+<section class="band members" id="members">
+  <div class="wrap">
+    <div><span class="kick">All-Access Membership</span>
+      <h2>Every design, now and forever</h2>
+      <p class="lead">Pay once and download all 52 Layerwright designs today. Every new design we release is added to your members area, and we email you when it lands. Members also vote on what gets designed next.</p>
+      <ul style="opacity:.9;margin:14px 0 0;padding-left:18px;line-height:1.7">
+        <li>All 6 collections: Gothic, Kids, Mom, Dad, Pro Tools and Holiday</li>
+        <li>60 designs in the works are included as they release (<a href="#soon" style="color:#c9c4ff">see what's coming</a>)</li>
+        <li>Same support-free files, parametric source and print settings</li>
+      </ul></div>
+    <div class="mcard">
+      <span class="mbadge">Founding member price</span>
+      <div class="pr">$79<small>one payment, lifetime access</small></div>
+      <div class="cmp"><span>Every design bought singly: <s>$249.98</s></span><span>All 6 bundles: <s>$108.94</s></span></div>
+      <ul><li>52 designs today, plus every future release</li><li>Instant download from your members area</li><li>No subscription and nothing to cancel</li></ul>
+      <a class="btn mem" id="memBtn" href="https://payhip.com/b/d0Fcr" target="_blank" rel="noopener" style="margin-top:6px">Join All-Access for $79</a>
+      <span class="note" style="color:rgba(255,255,255,.65)">Secure checkout through Payhip. Personal-use license.</span>
+    </div>
+  </div>
+</section>
+
+<section class="band soon" id="soon">
+  <div class="wrap">
+    <span class="tag ft" style="margin-bottom:10px">More coming soon</span>
+    <h2>60 new designs in the works</h2>
+    <p class="lead">Here's what's on the drawing board for every collection. Vote for the ones you want first. All-Access members get every one of them free as they release.</p>
+    <div class="tabs chips" id="soonTabs" role="group" aria-label="Upcoming designs by collection"></div>
+    <div class="sgrid" id="soonGrid" aria-live="polite"></div>
+    <div class="soonbar"><div><b>Want them all as they drop?</b><div class="note">Founding members pay $79 once and get every future design.</div></div><a class="btn mem" href="#members">See All-Access</a></div>
   </div>
 </section>
 
@@ -329,6 +397,8 @@ th{width:36%;color:var(--mute);font-weight:600}
     <details><summary>Are the cookie cutters food safe?</summary><p>Print them in a food-safe filament, wash before use, and use them for cutting only. Don't store dough in them.</p></details>
     <details><summary>Can I sell prints?</summary><p>A one-time purchase covers personal prints. To sell prints of a design, ask us about a commercial license. Sharing or reselling the files themselves isn't allowed.</p></details>
     <details><summary>Something doesn't fit. What now?</summary><p>Reply to your receipt email with your printer, material and what you're seeing. Most fit issues are fixed with a tolerance change in the included source.</p></details>
+    <details><summary>What is All-Access?</summary><p>One $79 payment unlocks every Layerwright design in a private members area, including every new design we release. There's no subscription and nothing to cancel. It's for personal use, the same as a single purchase.</p></details>
+    <details><summary>When do new designs come out?</summary><p>New designs release regularly. The "Coming soon" section shows what's in the works, and you can vote for your favorites by email. All-Access members get each new design free, with an email when it's added.</p></details>
     <details><summary>Refunds?</summary><p>Files are delivered instantly, so sales are final. If a design doesn't work as described, contact us and we'll make it right.</p></details>
   </div>
 </section>
@@ -373,12 +443,11 @@ if (PRODUCTS.some(p => p.passLink)) $("pass").hidden = false;
 
 /* hero video */
 
-
 /* catalog */
 const grid = $("grid");
 let filter = "all", query = "";
 const TAGS = {kids: '<span class="tag kids">For Kids</span>', gothic: '<span class="tag goth">Gothic</span>', mom: '<span class="tag mom">For Mom</span>', dad: '<span class="tag">For Dad</span>',
-              holiday: '<span class="tag hol">Holiday</span>', workshop: '<span class="tag">Workshop</span>'};
+              holiday: '<span class="tag hol">Holiday</span>', workshop: '<span class="tag">Pro Tools</span>'};
 const tagFor = p => p.bundle ? `<span class="tag bun">Bundle · save ${esc(money(bundleTotal(p) - cents(p.price)))}</span>` : p.featured ? '<span class="tag ft">Featured</span>' : TAGS[p.cat];
 const bundleTotal = b => b.members.reduce((s, id) => s + cents(byId[id].price), 0);
 const matches = p => filter === "all" || (filter === "featured" ? p.featured : filter === "bundle" ? p.bundle : p.cat === filter);
@@ -408,6 +477,19 @@ for (const box of document.querySelectorAll("[data-thumbs]")) {
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b && !b.closest(".help")) { e.preventDefault(); openP(b.dataset.open); } });
 
+/* coming soon */
+const SOON = {"gothic": ["Gothic", [["Gargoyle Shelf Guardians", "A pair of crouching gargoyles that perch on a shelf edge and act as bookends."], ["Cathedral Nave Bookends", "Pointed-arch bookends that look like a cathedral aisle when books sit between them."], ["Haunted Manor Advent House", "A gothic manor with 24 numbered doors, one to open each day of December."], ["Bat-Wing Floating Shelf", "A wall shelf held up by spread bat wings, sized for candles and trinkets."], ["Coffin Jewelry Box", "A coffin box with a print-in-place hinge and a velvet-ready tray."], ["Spire LED Candle Holders", "Cathedral spires that hold LED taper candles. Comes in a set of three heights."], ["Raven Key Rack", "Four ravens on a branch. Each one holds a set of keys."], ["Rose Window Night Light", "A tealight-powered rose window that throws stained-glass patterns on the wall."], ["Crypt Ring Dish", "A tiny sarcophagus dish for rings and earrings."], ["Graveyard Fence Garland", "A clip-together wrought-iron fence for mantels and Christmas villages."]]], "kids": ["For Kids", [["Stackable Marble Run", "Snap-together tracks, funnels and drops. Every piece prints without supports."], ["Dino Fossil Dig", "A T. rex skeleton puzzle to bury in sand and dig up."], ["Flexi Dragon", "A print-in-place dragon that wiggles straight off the build plate."], ["Rocket Pencil Cup", "A desk rocket with fins that also stores pencils and markers."], ["Tabletop Catapult", "A rubber-band catapult that launches pom-poms across the room."], ["Launcher Spinning Tops", "Pull-string tops with a launcher. Three tops are included for battles."], ["Name Puzzle Letters", "Chunky A to Z puzzle pieces so you can spell any child's name."], ["Bathtub Boat Fleet", "Boats that float upright and stack together for storage."], ["Shape Sorter Cube", "A classic shape sorter with six chunky blocks."], ["Glow Constellation Map", "Ceiling star constellations to print in glow-in-the-dark filament."]]], "mom": ["For Mom", [["Fridge Bin Dividers", "Snap-in dividers that make any fridge bin into neat lanes."], ["Fold-Flat Bottle Rack", "A drying rack for bottles and pump parts that folds flat into a drawer."], ["Stroller Cup Clip", "A coffee holder that clamps onto any stroller handle."], ["Spice Riser Steps", "Three-tier cabinet steps so every spice label is visible."], ["Lunchbox Divider Set", "Bento-style inserts for common lunchboxes."], ["Scrunchie Tower", "A spinning post that holds hair ties and scrunchies."], ["Diaper Caddy Inserts", "Dividers for wipes, creams and diapers in any basket."], ["Pacifier Pod", "A clip-on case that keeps a clean pacifier on the diaper bag."], ["Earring Display Wall", "A wall grid for studs and hooks, styled like a tiny picture frame."], ["Grocery Bag Carrier", "A padded handle that carries six grocery bags in one hand."]]], "dad": ["For Dad", [["Labeled Drill Bit Index", "A sorted, labeled case for 1/16 to 1/2 inch bits."], ["Tool Battery Wall Mount", "Wall docks that hold 18V and 20V power tool batteries."], ["Pegboard Hook Kit", "Hooks that lock into pegboard so they don't fall out."], ["Screw Sorting Tray", "A tray with scoop-shaped bins so screws pour out easily."], ["Garden Hose Guide", "A stake that keeps the hose out of your flower beds."], ["Grill Tool Hooks", "Clip-on hooks that hang tongs and spatulas off the grill shelf."], ["Router Bit Rack", "A tilted rack for 1/4 and 1/2 inch shank router bits."], ["Wire Spool Rack", "A wall rack that feeds wire and string off the spool."], ["Clamp Rail", "A wall rail for bar clamps and F-clamps."], ["Speed Square Holster", "A belt holster for a 7 inch speed square."]]], "workshop": ["Pro Tools", [["Sample Bag Rack", "Numbered slots that keep mold and asbestos sample bags in order."], ["Moisture Meter Holster", "A belt holster for pin and pinless moisture meters."], ["Air Mover Stack Feet", "Feet that lock air movers together when they're stacked in the van."], ["Hygrometer Wall Mount", "A mount that holds a thermo-hygrometer at a set height for readings."], ["Containment Header Clip", "A clip that seals poly sheeting tight against drop ceilings."], ["Thermal Camera Lens Cap", "A snap-on cap that protects the lens of a thermal camera."], ["Air Mover Cord Wrap", "A clip-on wrap that keeps cords tidy on the job and in transit."], ["Floor Protection Corners", "Guards that stop equipment from scuffing floors and doorframes."], ["Job Box Label Clips", "Clips that label bins by job number, room or SR number."], ["Hose Splitter Manifold", "Splits one condensate line into two drains."]]], "holiday": ["Holiday", [["Nativity Silhouette Set", "A layered nativity scene that glows with a single tealight behind it."], ["LED Snow Globe Base", "A base that fits a standard globe and lights the scene from below."], ["Advent Number Tags 1 to 24", "Clip-on tags that turn any garland into an advent calendar."], ["LED Menorah", "A modern menorah that holds nine LED candles."], ["Reindeer Gift Tags", "Reindeer tags with a writable plate, in a set of 12."], ["Ornament Storage Trays", "Stackable trays that protect glass ornaments in storage."], ["Candy Cane Tree Holders", "Clips that hold candy canes upright on branches."], ["Stocking Name Plates", "Custom name plates that slide onto stocking holders."], ["Cookie Stamp Set", "Embossing stamps for snowflake, tree and star cookies."], ["New Year 2027 Party Set", "Party glasses and a crown for the countdown."]]]};
+const sTabs = $("soonTabs"), sGrid = $("soonGrid"), sKeys = Object.keys(SOON);
+let sCur = "all";
+sTabs.innerHTML = `<button class="chip" data-s="all" aria-pressed="true">All 60</button>` + sKeys.map(k => `<button class="chip" data-s="${esc(k)}" aria-pressed="false">${esc(SOON[k][0])}</button>`).join("");
+function renderSoon() {
+  const rows = sKeys.filter(k => sCur === "all" || k === sCur).flatMap(k => SOON[k][1].map(([n, d]) => [k, n, d]));
+  const mail = n => STORE.email ? `mailto:${STORE.email}?subject=${encodeURIComponent("Vote: " + n)}&body=${encodeURIComponent("I'd buy this one first: " + n)}` : "#members";
+  sGrid.innerHTML = rows.map(([k, n, d]) => `<div class="sc">${TAGS[k] || ""}<h3>${esc(n)}</h3><p>${esc(d)}</p><a class="vote" href="${esc(mail(n))}">Vote for this one →</a></div>`).join("");
+}
+sTabs.addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; sCur = b.dataset.s; for (const c of sTabs.children) c.setAttribute("aria-pressed", c === b ? "true" : "false"); renderSoon(); });
+renderSoon();
+
 /* product drawer */
 const drawer = $("drawer"), scrim = $("scrim"), body = $("dBody");
 let lastFocus = null;
@@ -424,8 +506,9 @@ function openP(id) {
     <div style="margin-top:16px">${tagFor(p)}</div>
     <h2 id="dTitle" style="margin-top:10px;font-size:clamp(24px,3vw,30px)">${esc(p.name)}</h2>
     <p class="lead" style="font-size:17px">${esc(p.blurb)}</p>
-    <div class="buybox${p.passLink ? " two" : ""}">
+    <div class="buybox${p.passLink || (STORE.membership && !p.bundle) || (STORE.membership && p.bundle) ? " two" : ""}">
       ${p.via && byId[p.via] ? `<div class="opt main"><span class="note">Included in ${esc(byId[p.via].name)}</span><b>${esc(byId[p.via].price)}</b><span class="note">${esc(byId[p.via].members.length)} designs · instant download</span>${buyBtn(p.buy, "Get the bundle", "")}</div>` : `<div class="opt main"><span class="note">Buy once · instant download</span><b>${esc(p.price)}</b><span class="note">Personal prints, yours to keep</span>${buyBtn(p.buy, "Buy now", "")}</div>`}
+      ${STORE.membership ? `<div class="opt mem"><span class="note">All-Access · ${p.bundle ? "every collection" : "this + " + (designs.length - 1) + " more"}</span><b>${esc(STORE.membershipPrice)}</b><span class="note">All ${designs.length} designs plus every new release. One payment.</span>${buyBtn(STORE.membership, "Join All-Access", "mem")}</div>` : ""}
       ${p.passLink ? `<div class="opt"><span class="note">Item Pass, this design only</span><b>${esc(p.pass_)}</b><span class="note">Unlimited downloads, updates and sell-your-prints rights</span>${buyBtn(p.passLink, "Get Item Pass", "alt")}</div>` : ""}
     </div>
     ${memb || `<ul class="ck">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`}
@@ -462,6 +545,7 @@ const KB = [
   [["sell", "commercial", "etsy", "license", "business"], "A purchase covers personal prints. For a license to sell prints, contact us. Sharing or reselling the files isn't allowed."],
   [["pay", "paypal", "card", "apple pay", "secure", "checkout"], "Checkout runs through Payhip, our payment partner. Pay by card or PayPal. We never see your card number."],
   [["format", "stl", "3mf", "files", "source", "readme"], "Every download has print-ready STLs, the parametric source and a README with print settings."],
+  [["membership", "member", "all-access", "access", "subscription", "everything", "lifetime", "every design", "all designs", "new designs", "coming soon", "upcoming"], "MEMBER"],
   [["hardware", "screw", "conduit", "included", "ship", "physical", "mail"], "These are digital files only, nothing ships. Product pages list any hardware you need, with links for same-day pickup."],
   [["bundle", "bundles", "pack", "all 10", "deal", "deals", "discount", "cheaper", "sale", "coupon"], "Every collection has a bundle: the Gothic Collection (12 designs), For Kids (6), For Mom (6), For Dad (6), Holiday (10) and the Restoration Tech Kit (12). Each costs well under half of buying the designs one at a time."],
   [["how long", "print time", "fast", "minutes", "hours"], "Print time is on every card. Most designs finish in under an hour on a stock printer."],
@@ -477,6 +561,7 @@ function answer(q) {
   const hits = k => k.includes(" ") ? s.includes(k) : words.has(k) || words.has(k + "s");
   let best = null, score = 0;
   for (const [keys, a] of KB) { const n = keys.filter(hits).length; if (n > score) { score = n; best = a; } }
+  if (best === "MEMBER") return STORE.membership ? `All-Access is ${esc(STORE.membershipPrice)} once for every design (${designs.length} today) plus every new release. <a href="#members">See All-Access</a>` : contact();
   if (best === "CONTACT") return "We're an online shop, so there's no phone line. " + contact();
   if (best) return esc(best);
   const hit = designs.find(p => p.name.toLowerCase().split(/[^a-z']+/).filter(w => w.length > 3).some(w => s.includes(w)));
@@ -484,7 +569,7 @@ function answer(q) {
   return "I don't have an answer for that one. " + contact();
 }
 function ask(q) { if (!q.trim()) return; say(esc(q), "me"); setTimeout(() => say(answer(q), "bot"), 250); }
-const QS = ["Where's my download?", "Will it work on my printer?", "Any bundle deals?", "Refunds?"];
+const QS = ["Where's my download?", "Will it work on my printer?", "Any bundle deals?", "What is All-Access?"];
 $("helpQs").innerHTML = QS.map(q => `<button type="button">${esc(q)}</button>`).join("");
 $("helpQs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
 $("helpForm").addEventListener("submit", e => { e.preventDefault(); ask($("helpIn").value); $("helpIn").value = ""; });
