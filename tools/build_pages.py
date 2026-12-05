@@ -163,7 +163,7 @@ def product_page(p, by_id, prods):
     desc = clip(f"{p['blurb']} {p['price']}, instant download.")
 
     specs = [("Price", p["price"]), ("Print time", p.get("time")), ("Layer height", p.get("layer")),
-             ("Filament", f"About {p['grams']} g PETG" + (f" {p['gramsUnit']}" if p.get("gramsUnit") else "") if p.get("grams") else None), ("Files", p.get("files")),
+             ("Filament", f"About {p['grams']} g" + (f" {p['gramsUnit']}" if p.get("gramsUnit") else "") if p.get("grams") else None), ("Files", p.get("files")),
              ("Supports", "None needed")]
     spec_html = "".join(f"<dt>{e(k)}</dt><dd>{e(str(v))}</dd>" for k, v in specs if v)
 
