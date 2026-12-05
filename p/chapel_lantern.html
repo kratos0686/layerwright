@@ -46,10 +46,17 @@ ul.feat{padding-left:20px}
 .card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.card div{padding:10px 12px}.card b{color:var(--coText)}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cats a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
 @media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card h3{font-size:14px}}
+.promo{background:var(--co);color:var(--onCo);text-align:center;font-weight:700;font-size:15px;padding:10px 16px}
+.promo a{color:inherit}.promo span{font-weight:600;white-space:nowrap}
+.free{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:28px 0 0}
+.free h2{margin-top:0}
 footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
+<div class="promo" id="promo" data-end="2026-12-26T08:00:00Z"><a href="../#members">Holiday All-Access: all 112 designs for $150</a> <span id="promoCd"></span></div>
+<script>(function(){var b=document.getElementById("promo"),c=document.getElementById("promoCd"),end=Date.parse(b.dataset.end);if(!end)return;
+function t(){var ms=end-Date.now();if(ms<=0){b.remove();return}var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24;c.textContent="· ends in "+d+" day"+(d===1?"":"s")+", "+h+" hr"}t();setInterval(t,60000)})();</script>
 <header class="top"><a href="../">Layerwright</a><a href="../p/" style="font-family:inherit;font-weight:600">All designs</a></header>
 <main class="wrap">
 <p class="crumbs"><a href="../">Store</a> › <a href="../c/gothic.html">Gothic Collection</a> › Gothic Chapel Tea-Light Lantern</p>
@@ -68,6 +75,7 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
 </div>
 <h2>More Gothic Collection designs</h2><div class="grid"><a class="card" href="../p/cathedral_staircase.html"><img src="../img/catalog/staircase.jpg" alt="Cathedral Wall Staircase Kit" loading="lazy" width="400" height="400"><div><h3>Cathedral Wall Staircase Kit</h3><b>$12.99</b></div></a><a class="card" href="../p/corner_staircase.html"><img src="../img/catalog/corner_staircase.jpg" alt="Cathedral Corner Staircase" loading="lazy" width="400" height="400"><div><h3>Cathedral Corner Staircase</h3><b>$9.99</b></div></a><a class="card" href="../p/vesper_bats.html"><img src="../img/catalog/vesper_bats.jpg" alt="Vesper Bat Ornaments (3)" loading="lazy" width="400" height="400"><div><h3>Vesper Bat Ornaments (3)</h3><b>$3.99</b></div></a><a class="card" href="../p/rose_window.html"><img src="../img/catalog/rose_window.jpg" alt="Rose Window Stained-Glass Ornament" loading="lazy" width="400" height="400"><div><h3>Rose Window Stained-Glass Ornament</h3><b>$3.99</b></div></a><a class="card" href="../p/raven_topper.html"><img src="../img/catalog/raven_topper.jpg" alt="Raven &amp; Crescent Moon Tree Topper" loading="lazy" width="400" height="400"><div><h3>Raven &amp; Crescent Moon Tree Topper</h3><b>$5.99</b></div></a><a class="card" href="../p/coffin_box.html"><img src="../img/catalog/coffin_box.jpg" alt="Coffin Gift Card Box" loading="lazy" width="400" height="400"><div><h3>Coffin Gift Card Box</h3><b>$4.99</b></div></a><a class="card" href="../p/web_flakes.html"><img src="../img/catalog/web_flakes.jpg" alt="Spiderweb Snowflakes (6)" loading="lazy" width="400" height="400"><div><h3>Spiderweb Snowflakes (6)</h3><b>$4.49</b></div></a><a class="card" href="../p/manor_cutters.html"><img src="../img/catalog/manor_cutters.jpg" alt="Haunted Manor Cookie Cutters (3)" loading="lazy" width="400" height="400"><div><h3>Haunted Manor Cookie Cutters (3)</h3><b>$5.99</b></div></a></div>
 <nav class="cats"><a href="../c/gothic.html">Gothic Collection</a><a href="../c/mom.html">For Mom</a><a href="../c/dad.html">For Dad</a><a href="../c/kids.html">For Kids</a><a href="../c/holiday.html">Holiday</a><a href="../c/workshop.html">Pro Tools</a></nav>
+
 </main>
 <footer>© 2026 Layerwright. Original digital files for 3D printing. <a href="../">Back to the store</a></footer>
 </body>

@@ -71,8 +71,37 @@ ul.feat{padding-left:20px}
 .card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.card div{padding:10px 12px}.card b{color:var(--coText)}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cats a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
 @media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card h3{font-size:14px}}
+.promo{background:var(--co);color:var(--onCo);text-align:center;font-weight:700;font-size:15px;padding:10px 16px}
+.promo a{color:inherit}.promo span{font-weight:600;white-space:nowrap}
+.free{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:28px 0 0}
+.free h2{margin-top:0}
 footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14px;color:var(--mute)}
 """
+
+
+STORE = {}
+DESIGNS = 0
+
+
+def promo_bar(depth):
+    """Holiday All-Access bar on every generated page. Hidden in the browser once membershipEnds passes."""
+    if not STORE.get("membership"):
+        return ""
+    end = STORE.get("membershipEnds", "")
+    return f"""<div class="promo" id="promo" data-end="{e(end)}"><a href="{depth}#members">Holiday All-Access: all {DESIGNS} designs for {e(STORE.get("membershipPrice", ""))}</a> <span id="promoCd"></span></div>
+<script>(function(){{var b=document.getElementById("promo"),c=document.getElementById("promoCd"),end=Date.parse(b.dataset.end);if(!end)return;
+function t(){{var ms=end-Date.now();if(ms<=0){{b.remove();return}}var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24;c.textContent="· ends in "+d+" day"+(d===1?"":"s")+", "+h+" hr"}}t();setInterval(t,60000)}})();</script>
+"""
+
+
+def freebie_box():
+    """Free design in exchange for an email (Payhip free product). Shown only when LW_STORE.freebie is set."""
+    if not STORE.get("freebie"):
+        return ""
+    name = STORE.get("freebieName") or "a free design"
+    return f"""<section class="free"><h2>Get {e(name)} free</h2>
+<p>Enter your email at checkout and the STL is yours at no cost. You'll also hear about new drops first.</p>
+<a class="btn" href="{e(STORE["freebie"])}" rel="nofollow">Get it free</a></section>"""
 
 
 def page(title, desc, url, body, image, jsonld, depth="../"):
@@ -101,9 +130,10 @@ def page(title, desc, url, body, image, jsonld, depth="../"):
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a href="{depth}">Layerwright</a><a href="{depth}p/" style="font-family:inherit;font-weight:600">All designs</a></header>
+{promo_bar(depth)}<header class="top"><a href="{depth}">Layerwright</a><a href="{depth}p/" style="font-family:inherit;font-weight:600">All designs</a></header>
 <main class="wrap">
 {body}
+{freebie_box()}
 </main>
 <footer>© {date.today().year} Layerwright. Original digital files for 3D printing. <a href="{depth}">Back to the store</a></footer>
 </body>
@@ -227,7 +257,9 @@ def index_page(prods):
 
 
 def main():
-    prods, _store = load()
+    global STORE, DESIGNS
+    prods, STORE = load()
+    DESIGNS = sum(1 for p in prods if not p.get("bundle"))
     by_id = {p["id"]: p for p in prods}
     (ROOT / "p").mkdir(exist_ok=True)
     (ROOT / "c").mkdir(exist_ok=True)
