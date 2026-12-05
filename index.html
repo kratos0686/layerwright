@@ -543,7 +543,7 @@ function openP(id) {
       ${p.passLink ? `<div class="opt"><span class="note">Item Pass, this design only</span><b>${esc(p.pass_)}</b><span class="note">Unlimited downloads, updates and sell-your-prints rights</span>${buyBtn(p.passLink, "Get Item Pass", "alt")}</div>` : ""}
     </div>
     ${memb || `<ul class="ck">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`}
-    ${p.bundle ? "" : `<table>${[["Print time", p.time + " (stock printer, " + (p.layer || "0.2 mm") + " layers" + (p.layer === "0.28 mm" ? ", 10% infill" : "") + ")"], ["Filament", `About ${p.grams} g PETG${p.gramsUnit ? " " + p.gramsUnit : ""}`], ["Files", p.files], ["Supports", "None"]].map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`}
+    ${p.bundle ? "" : `<table>${[["Print time", p.time + " (stock printer, " + (p.layer || "0.2 mm") + " layers" + (p.layer === "0.28 mm" ? ", 10% infill" : "") + ")"], ["Filament", `About ${p.grams} g${p.gramsUnit ? " " + p.gramsUnit : ""}`], ["Files", p.files], ["Supports", "None"]].map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`}
     ${(p.hardware || []).length ? `<div class="hw"><h3>Hardware you'll need</h3><p class="note">Not included. Most stores offer same-day pickup.</p>
       ${p.hardware.map(h => `<div class="hwr"><div><b>${esc(h.item)}</b><span class="note"> · ${esc(h.qty)}</span></div>
         <div class="hwl">${h.links.map(([n, u]) => `<a class="pill" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div></div>`).join("")}</div>` : ""}
