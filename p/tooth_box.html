@@ -46,10 +46,17 @@ ul.feat{padding-left:20px}
 .card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.card div{padding:10px 12px}.card b{color:var(--coText)}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.cats a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
 @media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card h3{font-size:14px}}
+.promo{background:var(--co);color:var(--onCo);text-align:center;font-weight:700;font-size:15px;padding:10px 16px}
+.promo a{color:inherit}.promo span{font-weight:600;white-space:nowrap}
+.free{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:28px 0 0}
+.free h2{margin-top:0}
 footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
+<div class="promo" id="promo" data-end="2026-12-26T08:00:00Z"><a href="../#members">Holiday All-Access: all 112 designs for $150</a> <span id="promoCd"></span></div>
+<script>(function(){var b=document.getElementById("promo"),c=document.getElementById("promoCd"),end=Date.parse(b.dataset.end);if(!end)return;
+function t(){var ms=end-Date.now();if(ms<=0){b.remove();return}var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24;c.textContent="· ends in "+d+" day"+(d===1?"":"s")+", "+h+" hr"}t();setInterval(t,60000)})();</script>
 <header class="top"><a href="../">Layerwright</a><a href="../p/" style="font-family:inherit;font-weight:600">All designs</a></header>
 <main class="wrap">
 <p class="crumbs"><a href="../">Store</a> › <a href="../c/kids.html">For Kids</a> › Tooth Fairy Box</p>
@@ -68,6 +75,7 @@ footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);font-size:14p
 </div>
 <h2>More For Kids designs</h2><div class="grid"><a class="card" href="../p/kids_spinners.html"><img src="../img/catalog/kids_spinners.jpg" alt="Illusion Pencil Spinners (6)" loading="lazy" width="400" height="400"><div><h3>Illusion Pencil Spinners (6)</h3><b>$2.99</b></div></a><a class="card" href="../p/kids_tictactoe.html"><img src="../img/catalog/kids_tictactoe.jpg" alt="Stars &amp; Moons Tic-Tac-Toe" loading="lazy" width="400" height="400"><div><h3>Stars &amp; Moons Tic-Tac-Toe</h3><b>$3.99</b></div></a><a class="card" href="../p/kids_cloud_stack.html"><img src="../img/catalog/kids_cloud_stack.jpg" alt="Cloud Stack Balance Game" loading="lazy" width="400" height="400"><div><h3>Cloud Stack Balance Game</h3><b>$3.99</b></div></a><a class="card" href="../p/kids_pencil_toppers.html"><img src="../img/catalog/kids_pencil_toppers.jpg" alt="Monster Pencil Toppers (4)" loading="lazy" width="400" height="400"><div><h3>Monster Pencil Toppers (4)</h3><b>$3.49</b></div></a><a class="card" href="../p/kids_bookmarks.html"><img src="../img/catalog/kids_bookmarks.jpg" alt="Monster Page-Grab Bookmarks (4)" loading="lazy" width="400" height="400"><div><h3>Monster Page-Grab Bookmarks (4)</h3><b>$2.99</b></div></a><a class="card" href="../p/kids_treasure_coins.html"><img src="../img/catalog/kids_treasure_coins.jpg" alt="Treasure Coins (12)" loading="lazy" width="400" height="400"><div><h3>Treasure Coins (12)</h3><b>$2.99</b></div></a><a class="card" href="../p/flexi_snake.html"><img src="../img/catalog/flexi_snake.jpg" alt="Print-in-Place Flexi Snake" loading="lazy" width="400" height="400"><div><h3>Print-in-Place Flexi Snake</h3><b>$2.99</b></div></a><a class="card" href="../p/marble_maze.html"><img src="../img/catalog/marble_maze.jpg" alt="Tilt Marble Maze" loading="lazy" width="400" height="400"><div><h3>Tilt Marble Maze</h3><b>$3.99</b></div></a></div>
 <nav class="cats"><a href="../c/gothic.html">Gothic Collection</a><a href="../c/mom.html">For Mom</a><a href="../c/dad.html">For Dad</a><a href="../c/kids.html">For Kids</a><a href="../c/holiday.html">Holiday</a><a href="../c/workshop.html">Pro Tools</a></nav>
+
 </main>
 <footer>© 2026 Layerwright. Original digital files for 3D printing. <a href="../">Back to the store</a></footer>
 </body>
